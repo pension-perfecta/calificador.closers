@@ -636,6 +636,11 @@ f_temporal:{eyebrow:"Task, no descarte",h:"Pensión temporal por invalidez",
   fin:{t:"Qué registras",l:["<b>Task con el mes</b> en que termina la temporal","La nota dice que es pensión temporal por invalidez","No lo descartes: hay que volver a preguntar qué le dieron al terminar"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
 
+f_afore:{eyebrow:"Descarte",h:"El AFORE no alcanza",
+  say:[["Qué le dices","Con lo que hoy tienes en tu AFORE no te puedo armar el financiamiento. Si tu saldo cambia, con gusto lo volvemos a revisar. Te agradezco mucho tu tiempo."]],
+  fin:{t:"Qué registras",l:["<b>No califica</b>","Motivo: AFORE en ceros, retirado, o menos de 100 mil por cada año sin cotizar","Sin task"]},
+  opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
+
 f_demanda:{eyebrow:"Descarte",h:"Demanda en curso",
   say:[["Qué le dices","Para pensionarte primero tiene que definirse la demanda, porque pueden cambiar tus semanas y tu promedio salarial. Cuando termine, con gusto te vuelves a registrar y te atendemos. Te agradezco mucho tu tiempo."]],
   fin:{t:"Qué registras",l:["<b>No califica</b>","Motivo: tiene demandado al patrón, o al IMSS, Infonavit o AFORE","Sin task: cuando termine, se vuelve a registrar"]},
@@ -788,10 +793,15 @@ const BECA_CREDITO=[["El espacio se lo gana él","La asesoría para ti no tiene 
   ["Pide la palabra y espera","<em>¿Me das tu palabra de que ahí vas a estar?</em>"]];
 
 /* el AFORE depende del producto */
-const AFORE_OPC={corto:"AFORE",h:"Se pide igual, aunque no sea obligatorio",
-  say:[["Qué le dices","Si tienes tu estado de cuenta del AFORE, mándamelo, nos ayuda a que el asesor llegue con todo listo."]],
-  tip:"Aquí se puede agendar sin él, pero el que llega con su AFORE firma mucho más.",
-  opts:[{t:"Listo, sigo",ir:"oferta"}]};
+/* 27-dic, Franco: en financiamiento el AFORE sí califica. En ceros o retirado: No califica.
+   Necesita al menos 100 mil por cada año sin cotizar (3 años de baja = 300 mil). */
+const AFORE_OPC={corto:"AFORE",h:"¿Le alcanza el AFORE?",
+  say:[["Qué le dices","¿Más o menos cuánto tienes en tu AFORE? Si tienes tu estado de cuenta, mándamelo, así el asesor llega con todo listo."]],
+  tip:"Necesita <b>al menos 100 mil por cada año sin cotizar</b>: si dejó de cotizar hace 3 años, 300 mil. En ceros o retirado, no califica. Nunca le digas la cifra al lead.",
+  opts:[{t:"Le alcanza",ir:"oferta"},
+        {t:"No sabe cuánto tiene",s:"pídele el estado de cuenta antes de la cita",ir:"oferta"},
+        {t:"Tiene, pero no le alcanza",tono:"stop",ir:"f_afore"},
+        {t:"En ceros o lo retiró",tono:"stop",ir:"f_afore"}]};
 /* Pensión Express: decisión de Franco del 22-oct. Aquí el AFORE no califica nada, es documento
    del trámite, y sin él el proceso se atrasa meses. Por eso es el único producto donde el AFORE
    frena la agenda; en los demás se pide igual, pero no detiene la cita. */

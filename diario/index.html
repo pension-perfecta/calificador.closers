@@ -222,7 +222,18 @@ h3.sub{font-size:13.5px;margin:16px 0 2px}
 table.t u.n{text-decoration:none;color:var(--faint);font-size:10.5px;margin-left:4px;font-family:"IBM Plex Mono",monospace}
 </style>
 </head>
-<body>
+<body><section id="avisos" style="margin:16px 24px 8px;font-family:'Instrument Sans',sans-serif">
+<h2 style="font:500 20px 'Fraunces',serif;margin:0 0 8px">Avisos</h2><div id="av-l">Cargando&hellip;</div></section>
+<script>(function(){var l=document.getElementById('av-l');
+fetch('avisos.json?t='+Date.now()).then(function(r){return r.ok?r.json():[]}).then(function(xs){
+if(!xs.length){l.textContent='Sin avisos.';return;}
+xs.sort(function(a,b){return a.ts<b.ts?1:-1});var hoy=new Date(Date.now()-6*36e5).toISOString().slice(0,10);
+l.innerHTML='';xs.slice(0,40).forEach(function(x){var d=document.createElement('details');
+if(x.ts.slice(0,10)===hoy)d.open=true;var s=document.createElement('summary');s.style.cursor='pointer';
+s.style.padding='4px 0';s.textContent=x.ts.slice(5,10).split('-').reverse().join('/')+' '+x.ts.slice(11,16)+' · '+x.titulo;
+var p=document.createElement('pre');p.style.cssText='white-space:pre-wrap;font:13px/1.5 "IBM Plex Mono",monospace;margin:4px 0 12px;padding:10px 12px;background:#f6f4ef;border-radius:6px';
+p.textContent=x.texto;d.appendChild(s);d.appendChild(p);l.appendChild(d);});
+}).catch(function(){l.textContent='No se pudieron leer los avisos.';});})();</script>
 <div class="wrap">
 <header class="top">
  <div><div class="ey">Direcci&oacute;n de closers &middot; diciembre 2026</div><h1>Qu&eacute; destrabar hoy</h1></div>

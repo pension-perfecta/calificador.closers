@@ -415,7 +415,7 @@ const PRODS=[
    img:["Su pensión mínima puede ponerse al día"]},
  {id:"quinientas",  n:"Completar 500 Semanas",       s:"Le faltan semanas para el mínimo de ley.",                  pitch:"quinientas",
    img:["500 semanas: el paso que le falta para pensionarse"]},
- {id:"gestion",     n:"Gestión de Pensión Express",  s:"Ya puede pensionarse: 60 o más, Ley 73, 500+ semanas.",     pitch:"gestion",nuevo:1,w:6,g:2,
+ {id:"gestion",     n:"Gestión de Pensión Express",  s:"Ya puede pensionarse: 59 años 11 meses a 80, Ley 73, 500+ semanas.",     pitch:"gestion",nuevo:1,w:6,g:2,
    img:["Gestión de Pensión Express"]},
  {id:"credito",     n:"Crédito de nómina",           s:"Ya está pensionado, con pensión definitiva.",               pitch:"credito",nuevo:1,w:6,g:3,
    tip:"Una pensión definitiva no se puede elevar, pero sí sirve de garantía.",
@@ -453,28 +453,28 @@ const PITCH={
      ["«¿Por qué nadie me lo había dicho?»","Es de las cosas que el IMSS no avisa: uno se entera hasta que va a pedir su pensión y le dicen que no. Por eso vale la pena revisarlo ahora y no cuando ya no haya margen."]]},
    say:[
    ["Pitch","En tu caso, en este momento no tienes derechos de pensión, porque duraste sin trabajar más tiempo del que te permite tu cantidad de semanas cotizadas. Por eso, si vas al IMSS y pides tu pensión ahorita, te dirían que no se puede hasta que recuperes tus derechos."],
-   ["Sigue sin pausa","Lo que hacemos es agendarte una asesoría con nuestro experto, para entender si se pueden recuperar con modalidad 40 o con modalidad 10, cuánto tiempo hay que cotizar y todo lo que hay que hacer para que alcances la mejor pensión en tu caso. ¿Te parecería viable que revisara si puedo agendarte?"]]},
+   ["Sigue sin pausa","Lo que hacemos es agendarte una asesoría con nuestro experto, para entender cómo se recuperan, cuánto tiempo hay que cotizar y todo lo que hay que hacer para que alcances la mejor pensión en tu caso. ¿Te parecería viable que revisara si puedo agendarte?"]]},
  minima:{n:"Actualización de pensión mínima",
    ficha:{obj:[
      ["«¿Para qué, si de todos modos me van a dar la mínima?»","Sí te van a dar la mínima, pero no la misma. Hay diferencia entre la mínima del año en que dejaste de cotizar y la de este año, y esa diferencia la cobras cada mes el resto de tu vida."],
      ["«¿Cuánto más me daría?»","Ese número depende de tu año de baja y de tus semanas, y te lo da el asesor en la asesoría."],
-     ["«¿No me conviene mejor modalidad 40?»","Puede ser, y eso es justo lo que se revisa. Con pocas semanas a veces la modalidad 40 sube muy poco y no compensa. El asesor compara las dos opciones y te dice cuál te deja más."]]},
+     ["«¿No me conviene mejor modalidad 40?»","Esa opción ya no la manejamos. El asesor revisa tu caso con tus documentos y te dice qué camino te conviene."]]},
    say:[
-   ["Pitch","En tu caso, por tu cantidad de semanas y tu promedio salarial actual, si te pensionas ahora alcanzarías la pensión mínima. Cuando se tienen pocas semanas, muchas veces no conviene invertir en modalidad 40 porque sube muy poco la pensión, pero sí conviene cotizar: en lugar de pensionarte con la pensión mínima del año en que dejaste de cotizar, recibes la de este año, y hay gente a la que eso le representa bastante más cada mes."],
-   ["Cierra el pitch","Lo que hacemos es agendarte una asesoría con nuestro experto para ver cuál de las dos te conviene. ¿Te parecería viable?"]]},
+   ["Pitch","En tu caso, por tu cantidad de semanas y tu promedio salarial actual, si te pensionas ahora alcanzarías la pensión mínima. Cuando se tienen pocas semanas, conviene volver a cotizar: en lugar de pensionarte con la pensión mínima del año en que dejaste de cotizar, recibes la de este año, y hay gente a la que eso le representa bastante más cada mes."],
+   ["Cierra el pitch","Lo que hacemos es agendarte una asesoría con nuestro experto para ver cómo se haría en tu caso. ¿Te parecería viable?"]]},
  quinientas:{n:"Completar 500 semanas",
    ficha:{obj:[
      ["«¿Cuántas semanas me faltan?»","El número exacto lo tiene el asesor con tu reporte enfrente. Lo que ya sabemos es que te faltan para llegar a las 500, que es el mínimo de ley."],
-     ["«¿Y si ya no puedo cotizar?»","Por eso existen la modalidad 40 y la modalidad 10: se cotiza sin tener un patrón. El asesor te dice cuál te aplica."],
+     ["«¿Y si ya no puedo cotizar?»","Se puede cotizar sin tener un patrón. El asesor te dice cómo se haría en tu caso."],
      ["«Entonces no tengo derecho a nada»","Hoy todavía no, pero te faltan semanas, no años de trabajo. Se pueden completar y nosotros te lo financiamos para que no salga de tu bolsa ahora."]]},
    say:[
-   ["Pitch","En casos como el tuyo, lo que hacemos es financiar la modalidad 40 o la modalidad 10, según el caso, para que alcances las 500 semanas y te puedas pensionar con lo más que se pueda, sin que te cueste de tu dinero en este momento. ¿Te gustaría que te agende una asesoría con nuestro experto, para que revise tu caso y te explique cómo se haría todo el proceso?"]]},
+   ["Pitch","En casos como el tuyo, lo que hacemos es financiar las semanas que te faltan para que alcances las 500 semanas y te puedas pensionar con lo más que se pueda, sin que te cueste de tu dinero en este momento. ¿Te gustaría que te agende una asesoría con nuestro experto, para que revise tu caso y te explique cómo se haría todo el proceso?"]]},
 
  gestion:{n:"Gestión de Pensión Express",say:[
    ["Pitch","Por lo que me platicas, ya puedes pensionarte. En ese caso lo que hacemos es llevarte todo el trámite: calculamos el día exacto para darte de baja, armamos tu expediente completo y revisamos que la resolución salga con el monto correcto. Al IMSS vas una o dos veces, con un experto al lado, en lugar de andar dando vueltas meses."],
    ["Cierra el pitch","Y no pagas nada hasta que recibas tu primer pago de pensión. ¿Te agendo la asesoría para que te lo expliquen con los números de tu caso?"]],
    ficha:{
-     quien:"60 años o más, Ley 73, más de 500 semanas y quiere pensionarse ya.",
+     quien:"De 59 años 11 meses a 80, Ley 73, 500 semanas netas o más y quiere pensionarse ya.",
      incluye:["Estrategia de fecha: el día exacto para darse de baja",
               "Expediente completo, listo a la primera",
               "El trámite con un gestor: al IMSS va una o dos veces, no meses de vueltas",
@@ -492,10 +492,10 @@ const PITCH={
 
  credito:{n:"Crédito de nómina",say:[
    ["Pitch","Qué bueno que ya estás pensionado. Entonces te cuento algo que también hacemos: con tu pensión puedes pedir dinero sin aval y sin hipotecar nada."],
-   ["Cierra el pitch","Nosotros lo cotizamos con las 36 financieras que tienen convenio con el IMSS y te decimos cuál te conviene de verdad. A ti no te cuesta nada: a nosotros nos paga la financiera. ¿Te agendo con el asesor para que te den los números de tu caso?"]],
+   ["Cierra el pitch","Nosotros lo cotizamos con las financieras que tienen convenio con el IMSS y te decimos cuál te conviene de verdad. A ti no te cuesta nada: a nosotros nos paga la financiera. ¿Te agendo con el asesor para que te den los números de tu caso?"]],
    ficha:{
      quien:"Ya está pensionado, con pensión definitiva. También si ya trae un crédito caro y quiere cambiarlo por uno más barato.",
-     incluye:["Asesoría comparativa entre las 36 financieras con convenio IMSS",
+     incluye:["Asesoría comparativa entre las financieras con convenio IMSS",
               "Le dicen cuál le conviene de verdad, no la que le llamó primero",
               "Gestión y acompañamiento del crédito hasta el depósito",
               "Si ya paga uno caro, lo cambian y le queda más pensión libre. Para comprarle la deuda tiene que llevar más de 2 años con ese crédito"],
@@ -526,7 +526,7 @@ nocalifica:{eyebrow:"Fin",h:"No se gasta la llamada",
 
 curp:{eyebrow:"Fin",h:"Primero el CURP bueno",
   say:[["Mensaje","Hola [Nombre], el CURP que me pasaste no me lo acepta el sistema. ¿Me lo mandas otra vez? Son 18 caracteres, viene en tu acta o en tu credencial."]],
-  fin:{t:"Qué haces",l:["Mueves a <b>Error con Curp</b>","<b>Task para hoy mismo.</b> Sin task este lead se cae solo"]},
+  fin:{t:"Qué haces",l:["<b>No lo muevas a Error con Curp</b>: esa etapa nunca es destino","<b>Task para hoy mismo.</b> Sin task este lead se cae solo"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
 
 sinafore:{eyebrow:"Fin",h:"Sin AFORE no se agenda Pensión Express",
@@ -556,11 +556,11 @@ d_edad:{bloque:"producto",eyebrow:"Detectar producto · 2 de 4",corto:"Edad y le
   h:"Edad y ley",
   say:[["Pregunta","¿Qué edad tiene? ¿Y empezó a cotizar en el IMSS antes de julio de 1997?"]],
   opts:[
-    {t:"60 o más, y es Ley 73",ir:"d_semanas"},
-    {t:"Menos de 60, o es Ley 97",tono:"stop",ir:"f_edad"}]},
+    {t:"De 59 años 11 meses a 80, y es Ley 73",ir:"d_semanas"},
+    {t:"Fuera de esa edad, o es Ley 97",tono:"stop",ir:"f_edad"}]},
 
-f_edad:{eyebrow:"Fuera de los dos nuevos",h:"Menos de 60 o Ley 97",
-  tip:"No entra ni a Gestión ni a Crédito de nómina. Si Creditia le dio algún producto de financiamiento, sigue con ese. Si no dio ninguno, es No califica.",
+f_edad:{eyebrow:"Descarte",h:"Fuera de edad o Ley 97",
+  tip:"Ley 97 no entra a ningún producto: es <b>No califica</b>. La edad la descarta el CURP: fuera de 59 años 11 meses a 80, también es <b>No califica</b>.",
   opts:[{t:"Volver al paso 0",ir:"producto"}]},
 
 d_semanas:{bloque:"producto",eyebrow:"Detectar producto · 3 de 4",corto:"Semanas",
@@ -579,20 +579,21 @@ d_cotiza:{bloque:"producto",eyebrow:"Detectar producto · 4 de 4",corto:"Sigue c
   say:[["Pregunta","¿Hoy sigue trabajando dado de alta en el IMSS, o ya dejó de cotizar? ¿Cuándo fue su última cotización?"]],
   opts:[
     {t:"Ya no cotiza",s:"este es GESTIÓN",ir:"a_gestion"},
-    {t:"Dejó de cotizar hace más de un año",s:"puede convenirle más modalidad 40",tono:"warn",ir:"a_duda40"},
+    {t:"Dejó de cotizar hace 6 meses o más",s:"puede ser otro producto",tono:"warn",ir:"a_duda40"},
     {t:"Sigue dado de alta",tono:"stop",ir:"f_cotiza"}]},
 
 a_gestion:{bloque:"producto",eyebrow:"Producto detectado",h:"Este es Gestión y blindaje",
   tip:"60 o más, Ley 73, 500 semanas o más y ya no cotiza. Ya se puede pensionar, y lo que le vendemos es que su pensión salga bien a la primera. <b>Nunca le digas que no va a pisar el IMSS:</b> va una o dos veces, con un experto al lado.",
   opts:[{t:"Entendido, sigo",set:"gestion",ir:"apertura"}]},
 
-a_duda40:{eyebrow:"Pregúntale a Franco",h:"Dejó de cotizar hace más de un año",
-  tip:"Puede convenirle más modalidad 40 retroactiva que Gestión, porque le subiría el promedio salarial. <b>Anota la fecha de su última cotización y pregunta antes de agendar.</b> No lo descartes.",
+a_duda40:{eyebrow:"Pregunta antes de agendar",h:"Dejó de cotizar hace 6 meses o más",
+  tip:"Con 6 meses o más sin cotizar también puede ser Recuperación de Derechos o Actualización de Pensión Mínima. Cuál le toca lo confirma dirección. <b>Anota la fecha de su última cotización y pregúntale a tu líder antes de agendar.</b> No lo descartes.",
   opts:[{t:"Me dijeron que sí es Gestión",set:"gestion",ir:"apertura"},
         {t:"Volver al paso 0",ir:"producto"}]},
 
 f_cotiza:{eyebrow:"Descarte",h:"Sigue cotizando",
   say:[["Qué le dices","Mientras sigas dado de alta en el IMSS no te puedes pensionar, así que por ahora no podemos avanzar. Cuando causes baja, con gusto te vuelves a registrar y te atendemos. Te agradezco mucho tu tiempo."]],
+  tip:"Excepción: si el alta activa es de <b>Uber o Didi</b>, no es descarte. No se agenda hasta que se dé de baja de la plataforma y retire esas semanas; no va a No califica.",
   fin:{t:"Qué registras",l:["<b>No califica</b>","Motivo: sigue vigente/cotizando","Sin task: cuando cause baja, se vuelve a registrar"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
 
@@ -604,7 +605,7 @@ apertura:{bloque:"apertura",eyebrow:"Apertura",corto:"Apertura",h:"Saluda y agra
 nocontesta:{eyebrow:"No contestó",h:"Qué haces ahora",
   fin:{t:"La cadencia",l:["Le dejas la plantilla desde ALLMK, no desde tu teléfono",
     "<b>Task para el siguiente intento.</b> Sin task, el lead se cae solo",
-    "Día 0 segundo intento · día 1 · día 3 · día 5 y ahí se acaban las llamadas"]},
+    "Día 0 segundo intento · día 1 · día 3. Tres días con intentos sin respuesta: a <b>🟤 No contestó</b>"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
 
 /* ───────────── 2 · calificación ───────────── */
@@ -669,8 +670,8 @@ a_credito2:{bloque:"calif",eyebrow:"Cambio de producto",h:"Este va a crédito de
   opts:[{t:"Entendido, sigo",set:"credito",ir:"q_infonavit"}]},
 
 f_negativa:{eyebrow:"Descarte",h:"Le negaron la pensión",
-  say:[["Qué le dices","Entiendo. Con una negativa ya no se puede hacer modalidad 40 para subir el promedio salarial, y como tampoco hay una pensión en curso, no entras en lo otro que manejamos. Te agradezco mucho tu tiempo."]],
-  tip:"ABIERTO, pregunta antes de cerrarlo: si la negativa fue por falta de semanas, falta confirmar si se puede volver a solicitar después de completarlas. Si resulta que sí, este lead entra a Completar 500 o a Recuperación de Derechos. Por eso anota siempre POR QUÉ se la negaron.",
+  say:[["Qué le dices","Entiendo. Con una negativa de pensión, por ahora no tenemos una opción que te sirva. Te agradezco mucho tu tiempo."]],
+  tip:"Negativa de pensión es descarte definitivo. Anota siempre POR QUÉ se la negaron.",
   fin:{t:"Qué registras",l:["<b>No califica</b>","Motivo: negativa de pensión","<b>Anota en la nota por qué</b> se la negaron"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
 
@@ -731,7 +732,7 @@ pitch:{bloque:"pitch",eyebrow:"Pitch",h:"__PITCH__",
 beca:{bloque:"beca",eyebrow:"El compromiso",h:"Aquí se construye el show-up",
   tip:"No lo recites de corrido. Haz la pausa entre bloque y bloque, y espera a que conteste.",
   say:[["El espacio se lo gana él","Mira, estas asesorías son con un asesor experto y yo tengo unos cuantos espacios al mes para apartar. Por tu caso sí vale la pena que use uno contigo, y lo voy a hacer."],
-       ["La condición","Lo único que te pido es que ese día sí te conectes. Si no llegas, el espacio se usó y la siguiente ya tendría que ir con costo. No te lo digo para presionarte, te lo digo para que no te pase."],
+       ["La condición","Lo único que te pido es que ese día sí te conectes. Si no llegas, ese espacio se usó."],
        ["Pide la palabra y espera","<em>¿Me das tu palabra de que ahí vas a estar?</em>"]],
   tip2:"Nunca le des un precio. Si pregunta cuánto, el costo lo explica el asesor en la asesoría.",
   opts:[{t:"Voy a agendar",ir:"agendar"}]},
@@ -741,7 +742,7 @@ agendar:{bloque:"agendar",eyebrow:"Agendar",corto:"Cita",h:"Mañana o tarde, no 
   say:[["Mañana o tarde","¿Te queda mejor por la mañana o por la tarde?... Perfecto, ¿está bien a las [hora]?... Entonces te agendo [día] a las [hora]."],
        ["Confirma que esa hora sí te sirve","¿Y a esa hora te agarro tranquilo? Te lo pregunto porque es una videollamada y vale la pena que la veas con calma. Perfecto, te aparto el espacio [día] a las [hora]. Ya queda a tu nombre."],
        ["Invita a quien quiera","Ah, y si hay alguien con quien platiques estas cosas, tu esposa o algún hijo, invítalos a la llamada. Al final es tu pensión y siempre es mejor verlo acompañado."]],
-  tip:"Hoy o mañana, entre 12 y 2. Mientras más cerca la cita, más llega. El sábado es el mejor día; después de las 6, el peor horario.",
+  tip:"Mínimo 6 horas entre la llamada y la cita; menos, solo si lo acuerdas con el asesor. Hoy o mañana, entre 12 y 2. Mientras más cerca la cita, más llega. El sábado es el mejor día; después de las 6, el peor horario.",
   opts:[{t:"Quedó agendado",ir:"material"},
         {t:"Pide la próxima semana",tono:"warn",ir:"semana"}]},
 
@@ -769,13 +770,12 @@ cierre:{bloque:"cierre",eyebrow:"Cierre",h:"Despídete",
   opts:[{t:"Colgué",ir:"registro"}]},
 
 /* ───────────── 10 · al colgar ───────────── */
-registro:{bloque:"registro",eyebrow:"Al colgar",h:"Seis cosas, sin excepción",
+registro:{bloque:"registro",eyebrow:"Al colgar",h:"Cinco cosas, sin excepción",
   fin:{ok:1,t:"Antes de pasar al siguiente lead",l:[
     "Mueves la oportunidad a <b>Asesoría agendada</b>",
     "<b>El reporte de semanas</b>: si no lo tienes, lo pides en el grupo. Va en todos los productos, y de ahí sale el NSS",
     "Llenas <b>Tipo de asesoría</b> con el producto",
     "<b>Dejas tu nota</b> con lo que pasó en la llamada",
-    "Metes la oportunidad al <b>tracker</b>",
     "<b>Task para la tarde anterior</b> a la cita, que es cuando confirmas"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]}
 };

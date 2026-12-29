@@ -375,7 +375,7 @@ const IMG_GEN=["Asesoría confirmada",
 /* objeciones que salen en cualquier producto */
 const OBJ_COMUNES=[
  ["«¿Ustedes son del IMSS?»","No, somos una empresa privada. El trámite ante el IMSS es tuyo y es gratuito; lo que nosotros hacemos es financiarlo y acompañarte para que salga bien a la primera."],
- ["«Déjeme consultarlo con mi hijo»","Me parece perfecto, inclúyelo en la asesoría. Al final es tu pensión y siempre es mejor verlo acompañado. ¿Qué día pueden los dos?"],
+ ["«Déjeme consultarlo con mi hijo»","Me parece perfecto, inclúyelo en la asesoría. Al final es tu pensión y siempre es mejor verlo en compañía. ¿Qué día pueden los dos?"],
  ["«Mándeme la información por WhatsApp»","Te la mando con mucho gusto, y de hecho ahorita te paso el material. Lo que no te puedo mandar por ahí son tus números, porque dependen de tu caso y los calcula el asesor en la asesoría."],
  ["«Ya me habían llamado de otro lado»","Me imagino, es un tema donde hay mucha gente llamando. Por eso aquí primero revisamos tu caso con documentos y después te damos números; si no cuadra, te lo decimos."],
  ["«Ahorita no tengo tiempo»","Sin problema, por eso la asesoría se agenda. ¿Te late mejor [día] o [día]?"]];
@@ -434,7 +434,7 @@ const PITCH={
      dato:"Valor del paquete 114,050 y queda en 49,800 si firma en la llamada, sin pagar nada hasta su primer pago de pensión. Eso lo dice el asesor, no tú."}},
 
  credito:{n:"Crédito de nómina",say:[
-   ["Pitch","Qué bueno que ya estás pensionado. Entonces te cuento algo que también hacemos: con tu pensión puedes pedir dinero sin aval y sin hipotecar nada."],
+   ["Pitch","Qué bueno que ya cuentas con tu pensión. Entonces te cuento algo que también hacemos: con ella puedes pedir dinero sin aval y sin hipotecar nada."],
    ["Cierra el pitch","Nosotros lo cotizamos con las financieras que tienen convenio con el IMSS y te decimos cuál te conviene de verdad. A ti no te cuesta nada: a nosotros nos paga la financiera. ¿Te agendo con el asesor para que te den los números de tu caso?"]],
    ficha:{
      quien:"Ya está pensionado, con pensión definitiva. También si ya trae un crédito caro y quiere cambiarlo por uno más barato.",
@@ -519,7 +519,7 @@ f_menos500:{eyebrow:"No es Gestión",h:"Le faltan semanas",
 
 d_cotiza:{bloque:"producto",eyebrow:"Detectar producto · 4 de 4",corto:"Sigue cotizando",
   h:"¿Sigue cotizando?",
-  say:[["Pregunta","¿Hoy sigue trabajando dado de alta en el IMSS, o ya dejó de cotizar? ¿Cuándo fue su última cotización?"]],
+  say:[["Pregunta","¿Hoy sigue trabajando con alta en el IMSS, o ya dejó de cotizar? ¿Cuándo fue su última cotización?"]],
   opts:[
     {t:"Ya no cotiza",s:"este es GESTIÓN",ir:"a_gestion"},
     {t:"Dejó de cotizar hace 6 meses o más",s:"puede ser otro producto",tono:"warn",ir:"a_duda40"},
@@ -535,7 +535,7 @@ a_duda40:{eyebrow:"Pregunta antes de agendar",h:"Dejó de cotizar hace 6 meses o
         {t:"Volver al paso 0",ir:"producto"}]},
 
 f_cotiza:{eyebrow:"Descarte",h:"Sigue cotizando",
-  say:[["Qué le dices","Mientras sigas dado de alta en el IMSS no te puedes pensionar, así que por ahora no podemos avanzar. Cuando causes baja, con gusto te vuelves a registrar y te atendemos. Te agradezco mucho tu tiempo."]],
+  say:[["Qué le dices","Mientras sigas con alta en el IMSS no te puedes pensionar, así que por ahora no podemos avanzar. Cuando causes baja, con gusto te vuelves a registrar y te atendemos. Te agradezco mucho tu tiempo."]],
   tip:"Excepción: si el alta activa es de <b>Uber o Didi</b>, no es descarte. No se agenda hasta que se dé de baja de la plataforma y retire esas semanas; no va a No califica.",
   fin:{t:"Qué registras",l:["<b>No califica</b>","Motivo: sigue vigente/cotizando","Sin task: cuando cause baja, se vuelve a registrar"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
@@ -553,7 +553,7 @@ nocontesta:{eyebrow:"No contestó",h:"Qué haces ahora",
 
 /* ───────────── 2 · calificación ───────────── */
 confirma:{bloque:"calif",eyebrow:"Calificación",h:"Encuadra la llamada",
-  say:[["Encuadre","Como te comenté por mensaje, revisé tu caso y con base en tu información sí eres candidato. Esta llamada es rápida, solo para confirmar que todo esté en orden. Nada más unas preguntas rápidas."]],
+  say:[["Encuadre","Como te comenté por mensaje, revisé tu caso y con base en tu información tu caso sí aplica. Esta llamada es rápida, solo para confirmar que todo esté en orden. Nada más unas preguntas rápidas."]],
   tip:"Son cuatro y las cuatro van. Van de corrido, casi en una sola respiración; aquí salen una por una para que marques lo que contesta.",
   opts:[{t:"Va, empiezo",ir:"q_pension"}]},
 
@@ -679,8 +679,8 @@ beca:{bloque:"beca",eyebrow:"El compromiso",h:"Aquí se construye el show-up",
 /* ───────────── 8 · agendar ───────────── */
 agendar:{bloque:"agendar",eyebrow:"Agendar",corto:"Cita",h:"Mañana o tarde, no pregunta abierta",
   say:[["Mañana o tarde","¿Te queda mejor por la mañana o por la tarde?... Perfecto, ¿está bien a las [hora]?... Entonces te agendo [día] a las [hora]."],
-       ["Confirma que esa hora sí te sirve","¿Y a esa hora te agarro tranquilo? Te lo pregunto porque es una videollamada y vale la pena que la veas con calma. Perfecto, te aparto el espacio [día] a las [hora]. Ya queda a tu nombre."],
-       ["Invita a quien quiera","Ah, y si hay alguien con quien platiques estas cosas, tu esposa o algún hijo, invítalos a la llamada. Al final es tu pensión y siempre es mejor verlo acompañado."]],
+       ["Confirma que esa hora sí te sirve","¿Y a esa hora estás libre? Te lo pregunto porque es una videollamada y vale la pena que la veas con calma. Perfecto, te aparto el espacio [día] a las [hora]. Ya queda a tu nombre."],
+       ["Invita a quien quiera","Ah, y si hay alguien con quien platiques estas cosas, tu pareja o alguien de tu familia, invítalos a la llamada. Al final es tu pensión y siempre es mejor verlo en compañía."]],
   tip:"Mínimo 6 horas entre la llamada y la cita; menos, solo si lo acuerdas con el asesor. Hoy o mañana, entre 12 y 2. Mientras más cerca la cita, más llega. El sábado es el mejor día; después de las 6, el peor horario.",
   opts:[{t:"Quedó agendado",ir:"material"},
         {t:"Pide la próxima semana",tono:"warn",ir:"semana"}]},

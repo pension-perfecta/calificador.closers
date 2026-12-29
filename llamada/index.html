@@ -611,7 +611,7 @@ nocontesta:{eyebrow:"No contestó",h:"Qué haces ahora",
 /* ───────────── 2 · calificación ───────────── */
 confirma:{bloque:"calif",eyebrow:"Calificación",h:"Encuadra la llamada",
   say:[["Encuadre","Como te comenté por mensaje, revisé tu caso y con base en tu información sí eres candidato. Esta llamada es rápida, solo para confirmar que todo esté en orden. Nada más unas preguntas rápidas."]],
-  tip:"Son seis y las seis van. Van de corrido, casi en una sola respiración; aquí salen una por una para que marques lo que contesta.",
+  tip:"Son cuatro y las cuatro van. Van de corrido, casi en una sola respiración; aquí salen una por una para que marques lo que contesta.",
   opts:[{t:"Va, empiezo",ir:"q_pension"}]},
 
 q_pension:{bloque:"calif",eyebrow:"Pregunta 1 de 6",corto:"Pensión",
@@ -635,8 +635,8 @@ q_simula:{bloque:"calif",eyebrow:"Pregunta 3 de 6",corto:"Simulación o accionis
   h:"¿Simulación laboral o accionista mayoritario?",
   say:[["Pregunta","¿Alguna vez te dieron de alta en una empresa sin trabajar ahí? ¿O eras dueño o accionista mayoritario de la empresa donde cotizabas?"]],
   tip:"Se pregunta directo, siempre. Si fue accionista pero no sabe si mayoritario o minoritario, no lo descartes tú: síguele y déjalo en la nota para que lo revise el asesor.",
-  opts:[{t:"Ninguna de las dos",ir:"q_busca"},
-        {t:"Fue accionista, no sabe si mayoritario",s:"síguele y anótalo en la nota",tono:"warn",ir:"q_busca"},
+  opts:[{t:"Ninguna de las dos",ir:"q_negativa"},
+        {t:"Fue accionista, no sabe si mayoritario",s:"síguele y anótalo en la nota",tono:"warn",ir:"q_negativa"},
         {t:"Sí, simulación o accionista mayoritario",tono:"stop",ir:"f_simula"}]},
 
 f_simula:{eyebrow:"Descarte",h:"Simulación laboral o accionista mayoritario",
@@ -660,27 +660,17 @@ f_demanda:{eyebrow:"Descarte",h:"Demanda en curso",
   fin:{t:"Qué registras",l:["<b>No califica</b>","Motivo: tiene demandado al patrón, o al IMSS, Infonavit o AFORE","Sin task: cuando termine, se vuelve a registrar"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
 
-q_busca:{bloque:"calif",eyebrow:"Pregunta 4 de 6",corto:"Busca financiamiento",
-  h:"¿Busca financiamiento o ya tiene el dinero?",
-  say:[["Pregunta","¿Y en este momento lo que buscas es el financiamiento, o ya cuentas tú con el dinero?"]],
-  opts:[{t:"Busca el financiamiento",ir:"q_negativa"},{t:"Ya tiene el dinero",tono:"stop",ir:"f_dinero"}]},
-
-f_dinero:{eyebrow:"Descarte",h:"Ya tiene el dinero",
-  say:[["Qué le dices","Entiendo, lo que hacemos nosotros es armar un proyecto de financiamiento. Si más adelante lo llegas a necesitar, aquí estoy y me escribes. Te agradezco mucho tu tiempo."]],
-  fin:{t:"Qué registras",l:["<b>No califica</b>","Motivo: ya contaba con el dinero"]},
-  opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
-
 q_negativa:{bloque:"calif",eyebrow:"Pregunta 5 de 6",corto:"Negativa",
   h:"¿Aceptó resolución o tiene negativa?",
   say:[["Pregunta","¿El IMSS ya te dio alguna resolución de pensión, ya sea que la aceptaste o que te la negaron?"]],
   tip:"No son lo mismo. <b>Aceptó la resolución</b> quiere decir que SÍ le salió la pensión: ese ya no es financiamiento, pero sí es crédito de nómina. <b>Negativa</b> quiere decir que se la negaron y no tiene pensión: ese sí se descarta.",
-  opts:[{t:"Ninguna de las dos",ir:"q_infonavit"},
+  opts:[{t:"Ninguna de las dos",ir:"afore"},
         {t:"Aceptó la resolución",s:"su pensión ya es definitiva: cambia a crédito de nómina",tono:"warn",ir:"a_credito2"},
         {t:"Le negaron la pensión",tono:"stop",ir:"f_negativa"}]},
 
 a_credito2:{bloque:"calif",eyebrow:"Cambio de producto",h:"Este va a crédito de nómina",
   tip:"Aceptar la resolución es justo lo que vuelve definitiva su pensión, y una pensión definitiva sirve de garantía aunque ya no se pueda elevar. Las preguntas de financiamiento ya no aplican.",
-  opts:[{t:"Entendido, sigo",set:"credito",ir:"q_infonavit"}]},
+  opts:[{t:"Entendido, sigo",set:"credito",ir:"q_credvig"}]},
 
 f_negativa:{eyebrow:"Descarte",h:"Le negaron la pensión",
   say:[["Qué le dices","Entiendo. Con una negativa de pensión, por ahora no tenemos una opción que te sirva. Te agradezco mucho tu tiempo."]],
@@ -707,13 +697,6 @@ f_credvig:{eyebrow:"Task, no descarte",h:"Todavía no cumple los 24 meses",
     "<b>Task con la fecha</b> en que cumple más de 24 meses",
     "No lo descartes: este vuelve"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
-
-q_infonavit:{bloque:"calif",eyebrow:"Pregunta 6 de 6",corto:"Infonavit",
-  h:"¿Tiene crédito Infonavit?",
-  say:[["Pregunta","¿Tienes algún crédito Infonavit?"],
-       ["Si dice que sí","¿De cuánto y cuánto te faltaría para pagarlo?"]],
-  tip:"Lo registras en el campo de la oportunidad.",
-  opts:[{t:"No tiene",ir:"afore"},{t:"Sí, ya lo registré",ir:"afore"}]},
 
 /* ───────────── 3 · AFORE ───────────── */
 afore:{bloque:"afore",eyebrow:"AFORE",h:"__AFORE__",opts:[]},
@@ -793,13 +776,14 @@ registro:{bloque:"registro",eyebrow:"Al colgar",h:"Cinco cosas, sin excepción",
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]}
 };
 
-/* crédito de nómina: ya está pensionado, no aplican las preguntas 3, 4 y 5 */
-const PREG=["q_pension","q_demanda","q_simula","q_busca","q_negativa","q_infonavit"];
-const SIN_CREDITO=["q_simula","q_busca","q_negativa"];
+/* crédito de nómina: ya está pensionado, no aplican las preguntas 3 y 4 */
+/* 29-dic, Franco: fuera "¿ya cuentas con el dinero?" e Infonavit ("el dinero no descalifica, infonavit tampoco") */
+const PREG=["q_pension","q_demanda","q_simula","q_negativa"];
+const SIN_CREDITO=["q_simula","q_negativa"];
 const SOLO_CREDITO=["q_credvig"];
 const preg=()=>PROD==="credito"
   ?PREG.filter(x=>!SIN_CREDITO.includes(x)).concat(SOLO_CREDITO):PREG;
-const salta=id=>(PROD==="credito"&&SIN_CREDITO.includes(id))?"q_infonavit":id;
+const salta=id=>(PROD==="credito"&&SIN_CREDITO.includes(id))?"q_credvig":id;
 const OFERTA_CREDITO=[["Oferta","Perfecto. El siguiente paso es agendar una asesoría con uno de nuestros asesores expertos. Ahí revisan con los números de tu pensión cuánto te pueden prestar y con qué financiera te conviene."]];
 const BECA_CREDITO=[["El espacio se lo gana él","La asesoría para ti no tiene costo, a nosotros nos paga la financiera. Pero el asesor te aparta ese espacio solo a ti, y yo tengo unos cuantos al mes."],
   ["La condición","Lo único que te pido es que ese día sí te conectes. Si no llegas, ese espacio se usó."],
@@ -829,8 +813,8 @@ const AFORE_NO={corto:"AFORE",h:"Aquí no va el AFORE",
   opts:[{t:"Entendido, sigo",ir:"oferta"}]};
 
 /* ═════════════════════════ motor ═════════════════════════ */
-const ORDEN=["producto","apertura","confirma","q_pension","q_demanda","q_simula","q_busca",
-             "q_negativa","q_infonavit","q_credvig","afore","oferta","pitch","beca","agendar","material","grupo","cierre","registro"];
+const ORDEN=["producto","apertura","confirma","q_pension","q_demanda","q_simula",
+             "q_negativa","q_credvig","afore","oferta","pitch","beca","agendar","material","grupo","cierre","registro"];
 const BLOQUES=[["producto","Producto"],["apertura","Apertura"],["confirma","Calificación"],
   ["afore","AFORE"],["oferta","Oferta"],["dolor","Dolor"],["pitch","Pitch"],
   ["beca","Compromiso"],["agendar","Agendar"],["material","Cierre"],["registro","Al colgar"]];
@@ -859,13 +843,10 @@ function datos(){
   if(preg().includes(actual)){
     const l=preg(), k=l.indexOf(actual);
     const base=Object.assign({},P[actual],{eyebrow:"Pregunta "+(k+1)+" de "+l.length});
-    // en crédito de nómina la última es la del crédito vigente, así que Infonavit ya no manda al AFORE
-    if(actual==="q_infonavit"&&PROD==="credito")
-      base.opts=base.opts.map(o=>Object.assign({},o,{ir:"q_credvig"}));
     return base;
   }
   if(actual==="confirma"&&PROD==="credito")
-    return Object.assign({},P.confirma,{tip:"Son cuatro. Las de simulación, financiamiento y negativa no aplican porque ya está pensionado, y se agrega la del crédito de nómina vigente."});
+    return Object.assign({},P.confirma,{tip:"Son tres. Las de simulación y negativa no aplican porque ya está pensionado, y se agrega la del crédito de nómina vigente."});
   if(actual==="oferta"&&PROD==="credito") return Object.assign({},P.oferta,{say:OFERTA_CREDITO});
   if(actual==="beca"&&PROD==="credito") return Object.assign({},P.beca,{say:BECA_CREDITO});
   return P[actual];

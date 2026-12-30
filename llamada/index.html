@@ -441,7 +441,7 @@ const PITCH={
      incluye:["Asesoría comparativa entre las financieras con convenio IMSS",
               "Le dicen cuál le conviene de verdad, no la que le llamó primero",
               "Gestión y acompañamiento del crédito hasta el depósito",
-              "Si ya paga uno caro, lo cambian y le queda más pensión libre. Para comprarle la deuda tiene que llevar más de 2 años con ese crédito"],
+              "Si ya paga uno caro, lo cambian y le queda más pensión libre. Para comprarle la deuda tiene que llevar más de 24 meses con ese crédito"],
      riesgo:["Coyotes que le piden un depósito por adelantado",
              "Tomar la primera oferta que le llamó por teléfono",
              "Financieras sin convenio IMSS: más de 150% de CAT, hasta seis veces más caro"],
@@ -621,22 +621,30 @@ f_negativa:{eyebrow:"Descarte",h:"Le negaron la pensión",
   fin:{t:"Qué registras",l:["<b>No califica</b>","Motivo: negativa de pensión","<b>Anota en la nota por qué</b> se la negaron"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
 
-/* Solo en crédito de nómina. Es el filtro central del lineamiento de Francisco del 22-oct y no
-   existía en ninguna parte del flujo: sin él se agenda a quien contrató su crédito hace ocho meses
-   y la asesoría se gasta. Los menores a 24 meses salen con task, no con descarte, igual que el
-   resto de los filtros de tiempo. El documento dice "No califica"; está anotado en decisiones. */
-q_credvig:{bloque:"calif",corto:"Crédito vigente",
-  h:"¿Trae un crédito de nómina vigente?",
-  say:[["Pregunta","¿Ahorita tienes algún crédito que te estén descontando de tu pensión?"],
-       ["Si dice que sí","¿Y desde cuándo lo tienes? ¿En qué mes lo contrataste?"]],
-  tip:"La antigüedad se cuenta desde que lo contrató hasta hoy. <b>No es el plazo que le dieron.</b>",
-  opts:[{t:"No trae ninguno",s:"califica",ir:"afore"},
-        {t:"Sí, y lleva más de 24 meses",s:"califica, se le puede comprar la deuda",ir:"afore"},
-        {t:"Sí, y lleva 24 meses o menos",tono:"stop",ir:"f_credvig"}]},
+/* Solo en crédito de nómina. Regla de Francisco del 30-dic: los $6,500 son de pensión total, no libres;
+   con crédito vigente manda el tope del 30% del IMSS; los más de 24 meses solo abren la recompra.
+   Debajo del 30% se agenda sin importar los meses. En el 30% con 24 meses o menos: task para cuando
+   cumpla, porque ahí ya entra a recompra. */
+q_credvig:{bloque:"calif",corto:"Pensión y crédito vigente",
+  h:"¿Cuánto cobra y trae un crédito descontado?",
+  say:[["Pregunta","¿Cuánto cobras de pensión al mes, más o menos?"],
+       ["Y luego","¿Ahorita tienes algún crédito que te estén descontando de tu pensión?"],
+       ["Si dice que sí","¿Cuánto te descuentan al mes? ¿Y en qué mes lo contrataste?"]],
+  tip:"Los <b>$6,500 son de pensión total</b>, no lo que le queda libre. Con crédito vigente manda el <b>30%</b>: el IMSS deja descontar hasta el 30% de la pensión. Ejemplo: cobra $7,000 y le descuentan $1,400 (20%), le cabe otro de hasta $700 al mes. La antigüedad se cuenta desde que lo contrató hasta hoy, <b>no es el plazo que le dieron</b>.",
+  opts:[{t:"Cobra menos de $6,500",tono:"stop",ir:"f_pensmin"},
+        {t:"No trae ningún crédito",s:"califica",ir:"afore"},
+        {t:"Trae crédito y su descuento está debajo del 30%",s:"califica: le cabe otro préstamo con lo que resta",ir:"afore"},
+        {t:"Ya llega al 30% y lleva más de 24 meses",s:"califica por recompra y reestructura de esa deuda",ir:"afore"},
+        {t:"Ya llega al 30% y lleva 24 meses o menos",tono:"stop",ir:"f_credvig"}]},
 
-f_credvig:{eyebrow:"Task, no descarte",h:"Todavía no cumple los 24 meses",
-  say:[["Qué le dices","Para poder mejorarte el crédito que ya traes, la financiera pide que lleves más de dos años con él. En cuanto los cumplas te busco y ahí sí te agendo. Te lo dejo anotado."]],
-  fin:{t:"Qué registras",l:["<b>Anota en la nota el mes en que lo contrató</b>",
+f_pensmin:{eyebrow:"Descarte",h:"Su pensión es menor a $6,500",
+  tip:"El mínimo es de pensión total, antes de descuentos. Abajo de $6,500 ninguna financiera le presta.",
+  fin:{t:"Qué registras",l:["<b>No califica</b>","Motivo: pensión menor a $6,500","<b>Anota en la nota cuánto cobra</b>"]},
+  opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
+
+f_credvig:{eyebrow:"Task, no descarte",h:"Hoy no le cabe otro descuento",
+  say:[["Qué le dices","Con el crédito que ya traes, hoy la financiera no puede darte otro, porque el IMSS no deja descontar más. Cuando cumplas dos años con ese crédito se puede comprar y mejorar. En cuanto los cumplas te busco y ahí sí te agendo. Te lo dejo anotado."]],
+  fin:{t:"Qué registras",l:["<b>Anota en la nota cuánto cobra, cuánto le descuentan y el mes en que lo contrató</b>",
     "<b>Task con la fecha</b> en que cumple más de 24 meses",
     "No lo descartes: este vuelve"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
@@ -752,7 +760,7 @@ const AFORE_GEST={corto:"AFORE",h:"Obligatorio en Pensión Express",
   opts:[{t:"Lo tiene o lo consigue hoy",ir:"oferta"},
         {t:"No lo tiene",tono:"stop",ir:"sinafore"}]};
 const AFORE_NO={corto:"AFORE",h:"Aquí no va el AFORE",
-  tip:"Ya está pensionado: el AFORE no define nada para el crédito de nómina. No se lo pidas. Lo que importa es cuánto tiene libre de su pensión, y eso lo revisa el asesor.",
+  tip:"Ya está pensionado: el AFORE no define nada para el crédito de nómina. No se lo pidas. Lo que importa es cuánto cobra de pensión y cuánto le descuentan hoy.",
   opts:[{t:"Entendido, sigo",ir:"oferta"}]};
 
 /* ═════════════════════════ motor ═════════════════════════ */

@@ -621,32 +621,29 @@ f_negativa:{eyebrow:"Descarte",h:"Le negaron la pensión",
   fin:{t:"Qué registras",l:["<b>No califica</b>","Motivo: negativa de pensión","<b>Anota en la nota por qué</b> se la negaron"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
 
-/* Solo en crédito de nómina. Regla de Francisco del 30-dic: los $6,500 son de pensión total, no libres;
-   con crédito vigente manda el tope del 30% del IMSS; los más de 24 meses solo abren la recompra.
-   Debajo del 30% se agenda sin importar los meses. En el 30% con 24 meses o menos: task para cuando
-   cumpla, porque ahí ya entra a recompra. */
-q_credvig:{bloque:"calif",corto:"Pensión y crédito vigente",
-  h:"¿Cuánto cobra y trae un crédito descontado?",
-  say:[["Pregunta","¿Cuánto cobras de pensión al mes, más o menos?"],
+/* Solo en crédito de nómina. Francisco, 30-dic (respuesta final): $6,500 LIBRES después de descuentos,
+   y el descuento vigente no puede pasar del 30% de la pensión. Solo cesantía o vejez; viudez no entra.
+   Los más de 24 meses abren recompra y reestructura. */
+q_credvig:{bloque:"calif",corto:"Libre y crédito vigente",
+  h:"¿Cuánto le queda libre y trae un crédito descontado?",
+  say:[["Pregunta","Después de todos tus pagos y descuentos, ¿cuánto te queda libre al mes de tu pensión?"],
        ["Y luego","¿Ahorita tienes algún crédito que te estén descontando de tu pensión?"],
        ["Si dice que sí","¿Cuánto te descuentan al mes? ¿Y en qué mes lo contrataste?"]],
-  tip:"Los <b>$6,500 son de pensión total</b>, no lo que le queda libre. Con crédito vigente manda el <b>30%</b>: el IMSS deja descontar hasta el 30% de la pensión. Ejemplo: cobra $7,000 y le descuentan $1,400 (20%), le cabe otro de hasta $700 al mes. La antigüedad se cuenta desde que lo contrató hasta hoy, <b>no es el plazo que le dieron</b>.",
-  opts:[{t:"Cobra menos de $6,500",tono:"stop",ir:"f_pensmin"},
+  tip:"Solo pensión por <b>cesantía o vejez</b>; viudez no entra. Le tienen que quedar <b>libres mínimo $6,500</b> al mes después de sus descuentos. Si trae crédito, el descuento <b>no puede pasar del 30%</b> de su pensión. Con <b>más de 24 meses</b> se puede hacer recompra y reestructura de esa deuda. La antigüedad se cuenta desde que lo contrató hasta hoy, <b>no es el plazo que le dieron</b>.",
+  opts:[{t:"Le quedan menos de $6,500 libres",tono:"stop",ir:"f_pensmin"},
         {t:"No trae ningún crédito",s:"califica",ir:"afore"},
-        {t:"Trae crédito y su descuento está debajo del 30%",s:"califica: le cabe otro préstamo con lo que resta",ir:"afore"},
-        {t:"Ya llega al 30% y lleva más de 24 meses",s:"califica por recompra y reestructura de esa deuda",ir:"afore"},
-        {t:"Ya llega al 30% y lleva 24 meses o menos",tono:"stop",ir:"f_credvig"}]},
+        {t:"Trae crédito y su descuento está debajo del 30%",s:"califica",ir:"afore"},
+        {t:"Su descuento ya llega al 30%",tono:"stop",ir:"f_credvig"}]},
 
-f_pensmin:{eyebrow:"Descarte",h:"Su pensión es menor a $6,500",
-  tip:"El mínimo es de pensión total, antes de descuentos. Abajo de $6,500 ninguna financiera le presta.",
-  fin:{t:"Qué registras",l:["<b>No califica</b>","Motivo: pensión menor a $6,500","<b>Anota en la nota cuánto cobra</b>"]},
+f_pensmin:{eyebrow:"Descarte",h:"Le quedan menos de $6,500 libres",
+  tip:"El mínimo es lo que le queda libre al mes después de todos sus pagos y descuentos.",
+  fin:{t:"Qué registras",l:["<b>No califica</b>","Motivo: capacidad de pago, menos de $6,500 libres","<b>Anota en la nota cuánto le queda libre</b>"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
 
-f_credvig:{eyebrow:"Task, no descarte",h:"Hoy no le cabe otro descuento",
-  say:[["Qué le dices","Con el crédito que ya traes, hoy la financiera no puede darte otro, porque el IMSS no deja descontar más. Cuando cumplas dos años con ese crédito se puede comprar y mejorar. En cuanto los cumplas te busco y ahí sí te agendo. Te lo dejo anotado."]],
-  fin:{t:"Qué registras",l:["<b>Anota en la nota cuánto cobra, cuánto le descuentan y el mes en que lo contrató</b>",
-    "<b>Task con la fecha</b> en que cumple más de 24 meses",
-    "No lo descartes: este vuelve"]},
+f_credvig:{eyebrow:"Descarte",h:"Ya no le cabe otro descuento",
+  say:[["Qué le dices","Con el crédito que ya traes, hoy la financiera no puede darte otro, porque el IMSS no deja descontar más del 30% de tu pensión. Te dejo mi número por si cambia tu situación."]],
+  fin:{t:"Qué registras",l:["<b>No califica</b>","Motivo: capacidad de pago, descuento en el 30%",
+    "<b>Anota en la nota cuánto cobra, cuánto le descuentan y el mes en que lo contrató</b>"]},
   opts:[{t:"Listo, nueva llamada",ir:"__reinicia"}]},
 
 /* ───────────── 3 · AFORE ───────────── */

@@ -98,5 +98,10 @@
   "ts": "2027-01-01T09:47-06:00",
   "titulo": "Mattermost: te dejé 1 borrador. Listos para Enter: Kimberly.",
   "texto": "Mattermost: te dejé 1 borrador. Listos para Enter: Kimberly."
+ },
+ {
+  "ts": "2027-01-01T11:08-06:00",
+  "titulo": "Rutina de la mañana",
+  "texto": "vie 1 · corte 2027-01-01\n\n1. Agenda de hoy: 2 asesorías.\n2. Próximos 3 días: 24 citas (sáb 2: 2, dom 3: 0, lun 4: 22). Espacios libres de hoy al lun 4: 35 (vie 1 0, sáb 2 0, dom 3 0, lun 4 35).\n3. Entraron 91 leads ayer, 9 sin dueño. Calificaron 2% (muestra de 60). Error de reporte: 40%.\n4. Mañana 2 citas; a su show-up esperamos unos 2 no-shows. Más riesgo: Franco 1.0, Pablo 1.0.\n5. Show-up últimos 7 días: 63% contra 0% del mes.\n\nAlerta: Consulta Única: falló la noche del jue 31. La rutina de las 22:00 no terminó (TimeoutError: The read operation timed out). Esperan reintento 117; agotados o sin solución 102. Quedan 664 créditos, unas 221 consultas.\nAlerta: Proveedores de reporte: 75 CURP sin respuesta en 48 h o más. SISEC 36 de 46, el más viejo de 14 días · Proveedor 2 19 de 19, el más viejo de 11 días · Proveedor 3 10 de 10, el más viejo de 4 días · Proveedor 1 9 de 10, el más viejo de 4 días · Ansel 1 de 1, el más viejo de 4 días. Entregaron en 7 días: SISEC 287, Proveedor 1 132, Proveedor 2 56, Ansel 33, Proveedor 3 24. Pedidos de los últimos 14 días sin PDF ni rechazo en su grupo de WhatsApp; sin el Excel de Ansel.\nAlerta: Motor de calificación: 1% de los leads de ayer ya califica. 7 días: 19%. Error de reporte IMSS: 45% ayer contra 26% en 7 días. Los de ayer tienen menos de 24 horas y siguen subiendo.\ny 4 alertas más en la consola.\n\nhttps://pension-perfecta.github.io/calificador.closers/diario/"
  }
 ]

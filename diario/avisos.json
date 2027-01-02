@@ -113,5 +113,10 @@
   "ts": "2027-01-02T07:55-06:00",
   "titulo": "Rutina de la mañana",
   "texto": "sáb 2 · corte 2027-01-02\n\n1. Agenda de hoy: 3 asesorías.\n2. Próximos 3 días: 26 citas (dom 3: 0, lun 4: 22, mar 5: 4). Espacios libres de hoy al mar 5: 107 (sáb 2 0, dom 3 0, lun 4 35, mar 5 72).\n3. Entraron 121 leads ayer, 2 sin dueño. Calificaron 0% (muestra de 60). Error de reporte: 30%.\n4. Mañana 0 citas; a su show-up esperamos unos 0 no-shows. Más riesgo: nadie.\n5. Show-up últimos 7 días: 63% contra 0% del mes.\n\nAlerta: Consulta Única: falló la noche del vie 1. La rutina de las 22:00 no terminó (SystemExit: search: HTTP 429; no se pide nada esta noche). Esperan reintento 117; agotados o sin solución 102. Quedan 577 créditos, unas 192 consultas.\nAlerta: Proveedores de reporte: 77 CURP sin respuesta en 48 h o más. SISEC 37 de 46, el más viejo de 14 días · Proveedor 2 19 de 19, el más viejo de 12 días · Proveedor 1 10 de 10, el más viejo de 5 días · Proveedor 3 10 de 10, el más viejo de 5 días · Ansel 1 de 1, el más viejo de 5 días. Entregaron en 7 días: SISEC 293, Proveedor 1 132, Proveedor 2 56, Ansel 33, Proveedor 3 24. Pedidos de los últimos 14 días sin PDF ni rechazo en su grupo de WhatsApp; sin el Excel de Ansel.\nAlerta: Motor de calificación: 0% de los leads de ayer ya califica. 7 días: 18%. Error de reporte IMSS: 31% ayer contra 27% en 7 días. Los de ayer tienen menos de 24 horas y siguen subiendo.\ny 3 alertas más en la consola.\n\nhttps://pension-perfecta.github.io/calificador.closers/diario/"
+ },
+ {
+  "ts": "2027-01-02T08:01-06:00",
+  "titulo": "Mattermost: te dejé 2 borradores. Listos para Enter: Veronica. Para qu",
+  "texto": "Mattermost: te dejé 2 borradores. Listos para Enter: Veronica. Para que decidas tú: Ángeles (Ángeles mandó su número de cuenta y routing de US Bank en el chat. Es dato de pago, así que lo decides tú: confirmar que llegó y, si quieres, borrar el mensaje del chat después de capturarlo.)."
  }
 ]
